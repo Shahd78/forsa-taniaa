@@ -4,7 +4,6 @@ import 'package:image_picker/image_picker.dart';
 import '../../../core/styles/app_colors.dart';
 import '../product_form_screen.dart';
 
-
 class CameraScreen extends StatefulWidget {
   const CameraScreen({super.key});
 
@@ -16,6 +15,31 @@ class _CameraScreenState extends State<CameraScreen> {
   final ImagePicker _picker = ImagePicker();
   final List<File> _capturedImages = [];
 
+  @override
+  void initState() {
+    super.initState();
+  
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _openCameraDirectly();
+    });
+  }
+
+  Future<void> _openCameraDirectly() async {
+    final photo = await _picker.pickImage(
+      source: ImageSource.camera,
+      imageQuality: 85,
+    );
+
+    if (photo != null) {
+      setState(() => _capturedImages.add(File(photo.path)));
+    } else {
+     
+      if (mounted && _capturedImages.isEmpty) {
+        Navigator.of(context).pop();
+      }
+    }
+  }
+
   Future<void> _capture(ImageSource source) async {
     final photo = await _picker.pickImage(source: source, imageQuality: 85);
     if (photo != null) {
@@ -23,7 +47,7 @@ class _CameraScreenState extends State<CameraScreen> {
     }
   }
 
-void _proceed() {
+  void _proceed() {
     if (_capturedImages.isEmpty) return;
     Navigator.of(context).push(
       MaterialPageRoute(

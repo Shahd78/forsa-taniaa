@@ -1,10 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
 import 'package:flutter_application_1/features/auth/login/login_screen.dart';
+import 'package:flutter_application_1/features/main_navigator/main_navigator_screen.dart';
 
 import '../../core/styles/app_text_styles.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
+
+  void _handleGetStarted(BuildContext context) {
+    final currentUser = FirebaseAuth.instance.currentUser;
+
+    if (currentUser != null) {
+     
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const MainNavigatorScreen()),
+      );
+    } else {
+     
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const LoginScreen()),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,9 +35,7 @@ class OnboardingScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-               Image.asset(
-              "images/logo.png"  
-              ),
+              Image.asset("images/logo.png"),
               const SizedBox(height: 32),
               Text(
                 'Welcome to Second Chance!',
@@ -33,14 +50,9 @@ class OnboardingScreen extends StatelessWidget {
               ),
               const SizedBox(height: 48),
               ElevatedButton(
-                onPressed: () {
-                  Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(builder: (_) => const LoginScreen()),
-                  );
-                },
+                onPressed: () => _handleGetStarted(context),
                 child: const Text('Get started'),
               ),
-
             ],
           ),
         ),

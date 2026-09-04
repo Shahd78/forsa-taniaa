@@ -334,7 +334,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                   trailing: Icon(
-                    Icons.chevron_left,
+                    Icons.chevron_right,
                     color: textColor,
                   ),
                   onTap: () {

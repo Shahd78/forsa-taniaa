@@ -24,9 +24,6 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   
-  
-  
-
   final TextEditingController _searchController =
       TextEditingController();
 
@@ -37,10 +34,6 @@ class _HomeScreenState extends State<HomeScreen> {
     _searchController.dispose();
     super.dispose();
   }
-
-  
-  
-  
 
   void _onSearchChanged(String value) {
     setState(() {
@@ -348,10 +341,6 @@ Padding(
 ),
 
 const SizedBox(height: 16),
-
-                    
-                    
-                    
 
                     Expanded(
                       child: BlocBuilder<
